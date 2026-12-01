@@ -11,7 +11,7 @@ tasks:
   buildTemplate:
     class: lsst.ip.diffim.getTemplate.GetTemplateTask
     config:
-      connections.coaddExposures: template_coadd_decam
+      connections.coaddExposures: legacy_template_coadd_decam
   filterDiaSourcePostReliability:
     class: lsst.ap.association.FilterDiaSourceReliabilityTask
     config:
