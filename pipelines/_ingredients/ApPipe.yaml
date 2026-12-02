@@ -389,6 +389,18 @@ subsets:
 contracts:
   - contract: detectAndMeasureDiaSource.doSkySources == filterDiaSource.doRemoveSkySources
     msg: "detectAndMeasureDiaSource.doSkySources != filterDiaSource.doRemoveSkySources"
+  # Forced sources must be rejected by the same pixel flags as diaSources.
+  # The forced centroid is computed from coordinates, so it has no
+  # slot_Centroid_flag.
+  - contract: set(detectAndMeasureDiaSource.badSourceFlags)
+              | (set(filterDiaSource.badFlagList) - {'slot_Centroid_flag'})
+              <= set(associateApdb.diaForcedSource.badFlags)
+    msg: "associateApdb.diaForcedSource.badFlags must include detectAndMeasureDiaSource.badSourceFlags
+          and filterDiaSource.badFlagList"
+  - contract: set(detectAndMeasureDiaSource.measurement.plugins['base_PixelFlags'].masksFpCenter)
+              <= set(associateApdb.diaForcedSource.forcedMeasurement.plugins['base_PixelFlags'].masksFpCenter)
+    msg: "associateApdb.diaForcedSource base_PixelFlags.masksFpCenter must include the
+          detectAndMeasureDiaSource base_PixelFlags.masksFpCenter planes"
   # Both loadDiaCatalogs and associateApdb connect to the APDB, so make sure
   # they use the same configuration. associateApdb must not also reload the
   # full history, which would leave the preload unused; ApPipeDaytime.yaml
