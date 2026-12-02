@@ -70,7 +70,7 @@ spec:
   # it skips everything AP_PIPE and Prompt Processing completed. A detector
   # with any LSSTCam template therefore uses it, as in Prompt Processing.
   bps:
-    pipeline_yaml: "${AP_PIPE_DIR}/pipelines/LSSTCam/ApPipeDaytime-DECam-templates.yaml"
+    pipeline_yaml: "${AP_PIPE_DIR}/pipelines/LSSTCam/ApPipeDaytime-DECam-templates.yaml#DiffimAndSingleFrame"
     # Replaces the campaign list. With the retained dataset types, a task
     # that must run also reruns the producers of any of its inputs that are
     # not retained, even if those inputs exist; retained_types.yaml lists the
