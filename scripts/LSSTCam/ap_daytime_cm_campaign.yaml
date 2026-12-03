@@ -48,6 +48,7 @@ spec:
     extra_qgraph_options:
       - "--skip-existing-in {{ butler.collections.step_input }}"
       - "--retained-dataset-types ${AP_PIPE_DIR}/scripts/LSSTCam/retained_types.yaml"
+      - "--prune-unanchored-quanta getRegionTimeFromVisit:mpSkyEphemerisQuery"
       - "-c parameters:release_id=1"
       - "--dataset-query-constraint off"
   butler:
@@ -78,6 +79,7 @@ spec:
     extra_qgraph_options:
       - "--skip-existing-in {{ butler.collections.step_input }}"
       - "--retained-dataset-types ${AP_PIPE_DIR}/scripts/LSSTCam/retained_types.yaml"
+      - "--prune-unanchored-quanta getRegionTimeFromVisit:mpSkyEphemerisQuery"
       - "-c parameters:release_id=1"
       - "--dataset-query-constraint off"
   butler:
@@ -95,7 +97,6 @@ spec:
     pipeline_yaml: "${AP_PIPE_DIR}/pipelines/LSSTCam/ApPipeDaytime-LSSTCam-templates.yaml#AssociationAndConsolidation"
     extra_qgraph_options:
       - "--skip-existing-in {{ butler.collections.step_input }}"
-      - "--prune-unanchored-quanta getRegionTimeFromVisit:associateApdb"
       - "-c parameters:release_id=1"
       - "-c parameters:apdb_config={apdbConfig}"
       - "--dataset-query-constraint off"
