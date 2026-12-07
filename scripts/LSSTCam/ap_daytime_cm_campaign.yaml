@@ -44,7 +44,7 @@ spec:
   # The visit-level tasks that combine difference imaging outputs run in the
   # AP_PIPE_DECAM step, after all detectors are done.
   bps:
-    pipeline_yaml: "${AP_PIPE_DIR}/pipelines/LSSTCam/ApPipeDaytime-LSSTCam-templates.yaml#DiffimAndSingleFrame"
+    pipeline_yaml: "${AP_PIPE_DIR}/pipelines/LSSTCam/ApPipeDaytime.yaml#DiffimAndSingleFrame"
     extra_qgraph_options:
       - "--skip-existing-in {{ butler.collections.step_input }}"
       - "--retained-dataset-types ${AP_PIPE_DIR}/scripts/LSSTCam/retained_types.yaml"
@@ -92,7 +92,7 @@ metadata:
   name: AP_PIPE_STAGE_2
 spec:
   bps:
-    pipeline_yaml: "${AP_PIPE_DIR}/pipelines/LSSTCam/ApPipeDaytime-LSSTCam-templates.yaml#AssociationAndConsolidation"
+    pipeline_yaml: "${AP_PIPE_DIR}/pipelines/LSSTCam/ApPipeDaytime.yaml#AssociationAndConsolidation"
     extra_qgraph_options:
       - "--skip-existing-in {{ butler.collections.step_input }}"
       - "--retained-dataset-types ${AP_PIPE_DIR}/scripts/LSSTCam/retained_types.yaml"
