@@ -401,6 +401,10 @@ contracts:
               <= set(associateApdb.diaForcedSource.forcedMeasurement.plugins['base_PixelFlags'].masksFpCenter)
     msg: "associateApdb.diaForcedSource base_PixelFlags.masksFpCenter must include the
           detectAndMeasureDiaSource base_PixelFlags.masksFpCenter planes"
+  # DiaSource and DiaForcedSource PSF fluxes must both be aperture corrected,
+  # or both not.
+  - contract: detectAndMeasureDiaSource.doApCorr == associateApdb.diaForcedSource.doApCorr
+    msg: "detectAndMeasureDiaSource.doApCorr != associateApdb.diaForcedSource.doApCorr"
   # Both loadDiaCatalogs and associateApdb connect to the APDB, so make sure
   # they use the same configuration. associateApdb must not also reload the
   # full history, which would leave the preload unused; ApPipeDaytime.yaml
