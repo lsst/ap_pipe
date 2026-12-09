@@ -28,6 +28,7 @@ kind: campaign
 metadata:
   name: ap_daytime_dev_${{ day_obs }}
   day_obs: ${{ day_obs }}
+  prompt_collection: LSSTCam/runs/prompt-${{ day_obs }}
 spec:
   notification_labels:
     - default
@@ -37,10 +38,10 @@ apiVersion: io.lsst.cmservice/v1
 kind: node
 metadata:
   kind: step
-  name: AP_PIPE_LSST_STAGE_1
+  name: AP_PIPE_STAGE_1
 spec:
   bps:
-    pipeline_yaml: "${AP_PIPE_DIR}/pipelines/LSSTCam/ApPipeDaytime-LSSTCam-templates.yaml#DiffimAndSingleFrame"
+    pipeline_yaml: "${AP_PIPE_DIR}/pipelines/LSSTCam/ApPipeDaytime.yaml#DiffimAndSingleFrame"
     extra_qgraph_options:
       - "--skip-existing-in {{ butler.collections.step_input }}"
       - "--retained-dataset-types ${AP_PIPE_DIR}/scripts/LSSTCam/retained_types.yaml"
@@ -52,7 +53,7 @@ apiVersion: io.lsst.cmservice/v1
 kind: node
 metadata:
   kind: step
-  name: AP_PIPE_DECAM_STAGE_1
+  name: AP_PIPE_DECAM
 spec:
   bps:
     pipeline_yaml: "${AP_PIPE_DIR}/pipelines/LSSTCam/ApPipeDaytime-DECam-templates.yaml#DiffimAndSingleFrame"
@@ -70,7 +71,7 @@ metadata:
   name: AP_PIPE_STAGE_2
 spec:
   bps:
-    pipeline_yaml: "${AP_PIPE_DIR}/pipelines/LSSTCam/ApPipeDaytime-LSSTCam-templates.yaml#AssociationAndConsolidation"
+    pipeline_yaml: "${AP_PIPE_DIR}/pipelines/LSSTCam/ApPipeDaytime.yaml#AssociationAndConsolidation"
     extra_qgraph_options:
       - "--skip-existing-in {{ butler.collections.step_input }}"
       - "--retained-dataset-types ${AP_PIPE_DIR}/scripts/LSSTCam/retained_types.yaml"
@@ -88,11 +89,11 @@ metadata:
 spec:
   collections:
     campaign_input:
-    - LSSTCam/defaults
-    # Chains LSSTCam/templates and DECam/templates; each step's pipeline
-    # reads only its own template dataset type.
-    - Prompt/templates
-    - LSSTCam/runs/prompt-${{ day_obs }}
+      - LSSTCam/runs/prompt-${{ day_obs }}
+      # Chains LSSTCam/templates and DECam/templates; each step's pipeline
+      # reads only its own template dataset type.
+      - Prompt/templates
+      - LSSTCam/defaults
     # The `campaign_public_output` is the base collection name from which all other
     # collection names are derived, and it is also the name of the final chained collection
     # available at the completion of the campaign.
@@ -140,7 +141,7 @@ spec:
 apiVersion: io.lsst.cmservice/v1
 kind: lsst
 metadata:
-  name: slac_cvmfs_w49
+  name: slac_cvmfs
   default: true
 spec:
   campaign: AP-daytime
@@ -148,8 +149,8 @@ spec:
   environment:
     DAX_APDB_MONITOR_CONFIG: logging:lsst.dax.apdb.monitor
     MP_SKY_URL: http://usdf-mpsky.sdf.slac.stanford.edu/ephemerides/
-  lsst_distrib_dir: /cvmfs/sw.lsst.eu/almalinux-x86_64/lsst_distrib/w_2026_49
-  lsst_version: w_2026_49
+  lsst_distrib_dir: /cvmfs/sw.lsst.eu/almalinux-x86_64/lsst_distrib/${{ stack_version }}
+  lsst_version: ${{ stack_version }}
   project: ApPipe
   ticket: DM-XXXXX
 ---
@@ -195,22 +196,22 @@ metadata:
   name: START--L_STAGE1
 spec:
   source: START
-  target: AP_PIPE_LSST_STAGE_1
+  target: AP_PIPE_STAGE_1
 ---
 apiVersion: io.lsst.cmservice/v1
 kind: edge
 metadata:
   name: L_STAGE1--D_STAGE1
 spec:
-  source: AP_PIPE_LSST_STAGE_1
-  target: AP_PIPE_DECAM_STAGE_1
+  source: AP_PIPE_STAGE_1
+  target: AP_PIPE_DECAM
 ---
 apiVersion: io.lsst.cmservice/v1
 kind: edge
 metadata:
   name: D_STAGE1--STAGE2
 spec:
-  source: AP_PIPE_DECAM_STAGE_1
+  source: AP_PIPE_DECAM
   target: AP_PIPE_STAGE_2
 ---
 apiVersion: io.lsst.cmservice/v1
@@ -233,6 +234,7 @@ spec:
   expressions:
     yesterday: "datetime.now(timezone.utc) - timedelta(days=1)"
     day_obs: "(datetime.now(timezone.utc) - timedelta(days=1)).strftime('%Y%m%d')"
+    stack_version: "'w_2026_50'"
   # This format string is used to identify the new campaign created by this
   # schedule as `<campaign_name>_<suffix>`. Because campaign names must be unique
   # in CM Service, this format string should more or less reflect the frequency
