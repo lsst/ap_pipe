@@ -255,7 +255,7 @@ metadata:
   owner: root
 spec:
   auto_start: false
-  cron: "30 18 * * *"
+  cron: "00 13 * * *"
   # These expressions are available to other manifests as `${{...}}` variables
   # where the result of the Python expression is the object.
   expressions:
