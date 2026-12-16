@@ -267,7 +267,6 @@ subsets:
       - mpSkyEphemerisQuery
       - associateApdb
       - analyzeAssociatedDiaSourceTable
-      - analyzeTrailedDiaSourceTable
       - makeSampledImageSubtractionMetrics
       - analyzeTemplateMetrics
       - analyzeImageDifferenceMetrics
@@ -309,7 +308,6 @@ subsets:
       - standardizeDiaSource
       - associateApdb
       - analyzeAssociatedDiaSourceTable
-      - analyzeTrailedDiaSourceTable
       - analyzeTemplateMetrics
       - analyzeImageDifferenceMetrics
       - analyzeDiaSourceDetectionMetrics
@@ -353,7 +351,6 @@ subsets:
       - detectAndMeasureDiaSource
       - analyzeDiaSourceDetectionMetrics
       - filterDiaSource
-      - analyzeTrailedDiaSourceTable
       - computeReliability
       - filterDiaSourcePostReliability
       - standardizeDiaSource
@@ -487,9 +484,6 @@ contracts:
   - contract: standardizeDiaSource.connections.ConnectionsClass(config=standardizeDiaSource).diaSourceTable.name ==
               makeSampledImageSubtractionMetrics.connections.ConnectionsClass(config=makeSampledImageSubtractionMetrics).diaSources.name
     msg: "standardizeDiaSource.diaSourceTable != makeSampledImageSubtractionMetrics.diaSources"
-  - contract: filterDiaSource.connections.ConnectionsClass(config=filterDiaSource).longTrailedSources.name ==
-      analyzeTrailedDiaSourceTable.connections.ConnectionsClass(config=analyzeTrailedDiaSourceTable).data.name
-    msg: "filterDiaSource.longTrailedSources != analyzeTrailedDiaSourceTable.data"
   - contract: computeReliability.connections.ConnectionsClass(config=computeReliability).classifications.name ==
                filterDiaSourcePostReliability.connections.ConnectionsClass(config=filterDiaSourcePostReliability).reliability.name
     msg: "computeReliability.classifications != filterDiaSourcePostReliability.reliability"

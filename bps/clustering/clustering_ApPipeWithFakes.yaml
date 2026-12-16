@@ -33,7 +33,7 @@ cluster:
     pipetasks: singleFrameDetectAndMeasure
     dimensions: visit,detector
   diaSrcDetectorAnalysis:
-    pipetasks: analyzeAssociatedDiaSourceTable,injectedMatch,analyzeDiaFakesDetectorVisitCore,analyzeTrailedDiaSourceTable
+    pipetasks: analyzeAssociatedDiaSourceTable,injectedMatch,analyzeDiaFakesDetectorVisitCore
     dimensions: visit,detector
   diaSrcVisitAnalysis:
     pipetasks: consolidateMatchDiaSrc,analyzeDiaFakesVisitCore

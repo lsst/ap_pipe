@@ -56,7 +56,6 @@ subsets:
       - mpSkyEphemerisQuery
       - associateApdb
       - analyzeAssociatedDiaSourceTable
-      - analyzeTrailedDiaSourceTable
       - makeSampledImageSubtractionMetrics
       - analyzeTemplateMetrics
       - analyzeImageDifferenceMetrics
@@ -93,7 +92,6 @@ subsets:
       - standardizeDiaSource
       - associateApdb
       - analyzeAssociatedDiaSourceTable
-      - analyzeTrailedDiaSourceTable
       - analyzeTemplateMetrics
       - analyzeImageDifferenceMetrics
       - analyzeDiaSourceDetectionMetrics
@@ -119,7 +117,6 @@ subsets:
       - detectAndMeasureDiaSource
       - analyzeDiaSourceDetectionMetrics
       - filterDiaSource
-      - analyzeTrailedDiaSourceTable
       - computeReliability
       - filterDiaSourcePostReliability
       - standardizeDiaSource

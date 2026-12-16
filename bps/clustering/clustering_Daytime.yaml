@@ -35,7 +35,7 @@ cluster:
     pipetasks: singleFrameDetectAndMeasure,standardizePromptSource
     dimensions: visit,detector
   diaSrcDetectorAnalysis:
-    pipetasks: analyzeAssociatedDiaSourceTable,analyzeTrailedDiaSourceTable
+    pipetasks: analyzeAssociatedDiaSourceTable
     dimensions: visit,detector
   diffimMetrics:
     pipetasks: makeSampledImageSubtractionMetrics,analyzeSampledImageSubtractionMetrics
