@@ -34,14 +34,14 @@ finished.
 
 Examples
 --------
-Rebuild the submission of the Daytime AP ``AP_PIPE`` step from the package
+Rebuild the submission of the Daytime AP ``AP_PIPE_STAGE_1`` step from the package
 root:
 
 .. code-block:: bash
 
    python -m lsst.ap.pipe.cmCampaignToBps \\
        scripts/LSSTCam/ap_daytime_cm_campaign.yaml \\
-       bps/LSSTCam/bps_Daytime.yaml --step AP_PIPE
+       bps/LSSTCam/bps_Daytime.yaml --step AP_PIPE_STAGE_1
 
 ``scons bps/LSSTCam/bps_Daytime.yaml`` runs the same command.
 """
@@ -117,7 +117,10 @@ def _renderTemplates(value):
     YAML object with the BPS variable ``{dayObs}``.
     """
     if isinstance(value, str):
-        return _TEMPLATE_PATTERN.sub(_replaceTemplate, value)
+        try:
+            return _TEMPLATE_PATTERN.sub(_replaceTemplate, value)
+        except ValueError:
+            return value
     if isinstance(value, list):
         return [_renderTemplates(item) for item in value]
     if isinstance(value, dict):

@@ -85,7 +85,7 @@ ingredients_ap_pipe_with_fakes = env.Command(
 # the package root so that the generated file's header names them as a user
 # would find them under $AP_PIPE_DIR.
 daytime_bps_steps = {
-    os.path.join("bps", "LSSTCam", "bps_Daytime.yaml"): "AP_PIPE",
+    os.path.join("bps", "LSSTCam", "bps_Daytime.yaml"): "AP_PIPE_STAGE_1",
     os.path.join("bps", "LSSTCam", "bps_Daytime-DECam-templates.yaml"): "AP_PIPE_DECAM",
 }
 daytime_bps = []
