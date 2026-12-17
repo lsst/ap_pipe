@@ -34,10 +34,10 @@ to verify the output.
 
 - :file:`ApPipe.yaml`: a `~lsst.pipe.base.Pipeline` configuration for running the entire AP Pipeline.
 - :file:`LSSTCam/ApPipeDaytime.yaml`: the variant used for daytime (non-real-time) LSSTCam processing.
-  It drops ``loadDiaCatalogs`` and has `~lsst.ap.association.DiaPipelineTask` read the DIAObject and
-  DIASource history from the APDB during association, so that the duplicate DIASource check sees rows
-  written by any earlier pass over the same image.
-  Prompt Processing must not use it; the preload is what keeps the APDB out of its latency-critical path.
+  It drops ``loadDiaCatalogs`` and has `~lsst.ap.association.DiaPipelineTask` read the DIAObject,
+  DIASource, and DIAForcedSource history from the APDB during association.
+  Prompt Processing must not use it; the preload keeps the large DIAForcedSource read out of its
+  latency-critical path.
 - :file:`ApPipe-legacy.yaml` and :file:`ApPipeWithPreconvolution-legacy.yaml`: variants that write legacy afw images.
   See :ref:`pipeline-overview-image-types`.
 

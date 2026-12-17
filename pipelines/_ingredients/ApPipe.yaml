@@ -413,6 +413,9 @@ contracts:
               and not associateApdb.doReloadAllApdbCatalogs
     msg: "loadDiaCatalogs and associateApdb must share an APDB config, and
           associateApdb.doReloadAllApdbCatalogs must be False when loadDiaCatalogs runs"
+  # The DiaSource history must be read from the APDB exactly once per image.
+  - contract: loadDiaCatalogs.doLoadDiaSources != associateApdb.doReloadDiaSources
+    msg: "Exactly one of loadDiaCatalogs.doLoadDiaSources and associateApdb.doReloadDiaSources must be set"
   # to reduce latency, we need two calls to the sattle service when active
   - calibrateImage.run_sattle == detectAndMeasureDiaSource.run_sattle
   # Inputs and outputs must match. For consistency, contracts are written in execution order:
@@ -421,7 +424,9 @@ contracts:
   - contract: loadDiaCatalogs.connections.ConnectionsClass(config=loadDiaCatalogs).diaObjects.name ==
               associateApdb.connections.ConnectionsClass(config=associateApdb).preloadedDiaObjects.name
     msg: "loadDiaCatalogs.diaObjects != associateApdb.preloadedDiaObjects"
-  - contract: loadDiaCatalogs.connections.ConnectionsClass(config=loadDiaCatalogs).diaSources.name ==
+  # The connections exist only if the DiaSource history is preloaded.
+  - contract: associateApdb.doReloadDiaSources or not loadDiaCatalogs.doLoadDiaSources or
+              loadDiaCatalogs.connections.ConnectionsClass(config=loadDiaCatalogs).diaSources.name ==
               associateApdb.connections.ConnectionsClass(config=associateApdb).preloadedDiaSources.name
     msg: "loadDiaCatalogs.diaSources != associateApdb.preloadedDiaSources"
   - contract: loadDiaCatalogs.connections.ConnectionsClass(config=loadDiaCatalogs).diaForcedSources.name ==
