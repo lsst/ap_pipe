@@ -12,8 +12,7 @@ tasks:
       connections.outputExposure: post_isr_image
       file: $AP_PIPE_DIR/config/DECam/runIsrWithCrosstalk.py
   selectTemplateCoaddVisits:
-    class: lsst.pipe.tasks.selectImages.BestSeeingQuantileSelectVisitsTask
+    class: lsst.pipe.tasks.selectImages.BestSeeingSelectVisitsTask
     config:
-      maxPsfFwhm: 1.8
-      nVisitsMin: 8
-      qMax: 0.5
+      maxPsfFwhm: 1.5
+      nVisitsMax: 6
