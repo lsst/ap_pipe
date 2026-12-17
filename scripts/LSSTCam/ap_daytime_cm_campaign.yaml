@@ -23,6 +23,8 @@
 ---
 apiVersion: io.lsst.cmservice/v1
 kind: campaign
+# The contents of the `campaign.metadata` are included in notifications, especially Kafka messages,
+# so any enrichment added here is communicated to notification consumers.
 metadata:
   name: ap_daytime_${{ day_obs }}
   day_obs: ${{ day_obs }}
@@ -85,7 +87,6 @@ spec:
     extra_qgraph_options:
       - "--skip-existing-in {{ butler.collections.step_input }}"
       - "--retained-dataset-types ${AP_PIPE_DIR}/scripts/LSSTCam/retained_types.yaml"
-      - "--prune-unanchored-quanta getRegionTimeFromVisit:associateApdb"
       - "-c parameters:release_id=1"
       - "-c parameters:apdb_config={apdbConfig}"
       - "--dataset-query-constraint off"
@@ -101,6 +102,8 @@ metadata:
   default: true
 spec:
   collections:
+    # The set of collections to chain together as the campaign's initial input
+    # in descending search order.
     campaign_input:
       - LSSTCam/runs/prompt-${{ day_obs }}
       # Chains LSSTCam/templates and DECam/templates; each step's pipeline
