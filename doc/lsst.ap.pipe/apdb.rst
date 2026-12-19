@@ -63,7 +63,7 @@ If a pre-existing database is registered in the ``dax_apdb`` index, this becomes
 
    pipetask run -p ApPipe.yaml -c parameters:apdb_config=label:db_name -d "my_data_query" -b repo -i my/input/collection -o my/output/collection
 
-A Postgres database can be set up and used within :ref:`bps yaml files <creating-a-yaml-file>` by adding this to a submit yaml:
+A Postgres database can be set up and used within :ref:`bps yaml files <bps-submission>` by adding this to a submit yaml:
 
 .. code-block:: yaml
 
