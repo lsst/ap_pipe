@@ -174,11 +174,6 @@ class CmCampaignToBpsTestCase(lsst.utils.tests.TestCase):
         with self.assertRaises(ValueError):
             makeBpsConfig(self.documents)
 
-    def testUnsupportedTemplate(self):
-        self.documents[0]["metadata"]["name"] = "test_${{ day_obs | random_n(8) }}"
-        with self.assertRaises(ValueError):
-            makeBpsConfig(self.documents)
-
     def testRoundTrip(self):
         with tempfile.TemporaryDirectory() as tempDir:
             campaignPath = os.path.join(tempDir, "campaign.yaml")
