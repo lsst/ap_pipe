@@ -72,6 +72,7 @@ spec:
       - "--retained-dataset-types ${AP_PIPE_DIR}/scripts/LSSTCam/retained_types.yaml"
       - "-c parameters:release_id=1"
       - "--dataset-query-constraint off"
+      - "--prune-unanchored-quanta getRegionTimeFromVisit:mpSkyEphemerisQuery"
   butler:
     collections:
       prepend_runs_to: "LSSTCam/runs/prompt-${{ day_obs }}"
