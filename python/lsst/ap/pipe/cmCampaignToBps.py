@@ -34,14 +34,14 @@ finished.
 
 Examples
 --------
-Rebuild the submission of the Daytime AP ``AP_PIPE`` step from the package
+Rebuild the submission of the Daytime AP ``AP_PIPE_STAGE_1`` step from the package
 root:
 
 .. code-block:: bash
 
    python -m lsst.ap.pipe.cmCampaignToBps \\
        scripts/LSSTCam/ap_daytime_cm_campaign.yaml \\
-       bps/LSSTCam/bps_Daytime.yaml --step AP_PIPE
+       bps/LSSTCam/bps_Daytime.yaml --step AP_PIPE_STAGE_1
 
 ``scons bps/LSSTCam/bps_Daytime.yaml`` runs the same command.
 """
@@ -56,8 +56,7 @@ import yaml
 
 # CM template expressions, without whitespace, that evaluate to the
 # campaign's day_obs.
-_DAY_OBS_EXPRESSIONS = frozenset({"yesterday|as_day_obs", "day_obs"})
-_TEMPLATE_PATTERN = re.compile(r"\$\{\{(.*?)\}\}")
+_DAY_OBS_TEMPLATE_PATTERN = re.compile(r"\$\{\{.*day_obs.*\}\}")
 # CM manifest variables are wrapped in {{}}, which CM renders from a step's
 # configuration.
 _MANIFEST_PATTERN = re.compile(r"(?<!\$)\{\{(.*?)\}\}")
@@ -106,18 +105,13 @@ _HEADER = """\
 """
 
 
-def _replaceTemplate(match):
-    if "".join(match.group(1).split()) not in _DAY_OBS_EXPRESSIONS:
-        raise ValueError(f"Unsupported CM template expression: {match.group(0)}")
-    return "{dayObs}"
-
-
 def _renderTemplates(value):
     """Replace the CM day_obs template expressions in all strings of a
     YAML object with the BPS variable ``{dayObs}``.
     """
     if isinstance(value, str):
-        return _TEMPLATE_PATTERN.sub(_replaceTemplate, value)
+        # Replace a CM-style day_obs expression with a bps-style variable
+        return _DAY_OBS_TEMPLATE_PATTERN.sub(lambda _: "{dayObs}", value)
     if isinstance(value, list):
         return [_renderTemplates(item) for item in value]
     if isinstance(value, dict):
