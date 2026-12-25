@@ -157,6 +157,12 @@ spec:
     finalJob:
       command2: "${DAF_BUTLER_DIR}/bin/butler {finalPreCmdOpts} update-dimension-regions {butlerConfig} LSSTCam {outputRun} --batch-size 2000"
       command3: "${DAF_BUTLER_DIR}/bin/butler provenance-report --format json '{submitPath}/{uniqProcName}_prov.qg' > '{submitPath}/{uniqProcName}_prov.json'"
+    cluster:
+      singleFrameMeasurement:
+        pipetasks: singleFrameDetectAndMeasure,standardizePromptSource
+        dimensions: visit
+        partitionDimensions: detector
+        partitionMaxSize: 10
 ---
 apiVersion: io.lsst.cmservice/v1
 kind: lsst
